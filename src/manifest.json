@@ -21,7 +21,8 @@
                 "https://sigeva.unlp.edu.ar/*",
                 "https://si.conicet.gov.ar/*",
                 "https://cvar.sicytar.mincyt.gob.ar/*",
-                "https://sigeva.rec.uba.ar/*"
+                "https://sigeva.rec.uba.ar/*",
+                "https://cic.sigeva.gob.ar/*"
             ],
             "js": [
                 "scripts/content/export.js",
@@ -46,7 +47,8 @@
         "https://sigeva.unlp.edu.ar/*",
         "https://si.conicet.gov.ar/*",
         "https://cvar.sicytar.mincyt.gob.ar/*",
-        "https://sigeva.rec.uba.ar/*"
+        "https://sigeva.rec.uba.ar/*",
+        "https://cic.sigeva.gob.ar/*"
     ],
     "web_accessible_resources": [
         {
@@ -54,7 +56,8 @@
                 "https://sigeva.unlp.edu.ar/*",
                 "https://si.conicet.gov.ar/*",
                 "https://cvar.sicytar.mincyt.gob.ar/*",
-                "https://sigeva.rec.uba.ar/*"
+                "https://sigeva.rec.uba.ar/*",
+                "https://cic.sigeva.gob.ar/*"
             ],
             "resources": [
                 "format/congreso.json",
