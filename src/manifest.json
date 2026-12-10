@@ -9,7 +9,7 @@
         "48": "icons/icon48.png",
         "128": "icons/icon128.png"
     },
-    "version": "2.4.2",
+    "version": "2.4.3",
     "permissions": [
         "activeTab",
         "storage"

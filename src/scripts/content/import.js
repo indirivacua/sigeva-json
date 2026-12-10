@@ -38,48 +38,54 @@ async function importConicet(conicetDict, formatType) {
 }
 
 function setAffiliations(entityTable, entityType) {
-    let entityParticipacionLabel = document.getElementsByName(`${entityType}ParticipacionLabel`);
+    const entityParticipacionLabel = document.getElementsByName(`${entityType}ParticipacionLabel`);
     const entityNuevo = document.getElementsByName(`${entityType}Nuevo`)[0];
+    const input = (type, name, value) =>
+        Object.assign(document.createElement("input"), { type, name: `${entityType}${name}`, value });
     Object.keys(entityTable).forEach((entity, i) => {
-        if (i >= entityParticipacionLabel.length) {
-            entityNuevo.click();
-            entityParticipacionLabel = document.getElementsByName(`${entityType}ParticipacionLabel`);
-        }
+        if (i >= entityParticipacionLabel.length) entityNuevo.click();
         entityParticipacionLabel[i].value = entity;
-        const afiliaciones = entityTable[entity];
-        if (afiliaciones.length > 0) {
-            const entityTable = entityParticipacionLabel[i].closest("table").querySelector("tbody");
-            afiliaciones.forEach((afiliacion) => {
-                const regex = /(.+?)\s\{(.+?)\}/;
-                const matches = afiliacion.match(regex);
-                if (matches) {
-                    const organizacion = matches[1].trim();
-                    const organizacionId = matches[2].trim();
-                    const nuevaFila = `
-                    <tr class="odd">
-                        <td colspan="2" style="width:500;border-top: 1px solid #888;">
-                            <div>${organizacion}</div>
-                            <input type="hidden" name="${entityType}OrganizacionLabel" value="${organizacion}">
-                            <input type="hidden" name="${entityType}OrganizacionId" value="${organizacionId}">
-                            <input type="hidden" name="${entityType}ParticipacionOrganizacionId" value="">
-                            <input type="hidden" name="${entityType}ParticipacionId" value="">
-                            <input type="hidden" name="${entityType}isOtraOrganizacion" value="false">
-                            <input type="hidden" name="${entityType}PaisId" value="">
-                            <input type="hidden" name="${entityType}ProvinciaId" value="">
-                            <input type="hidden" name="${entityType}RelacionadaId" value="">
-                            <input type="hidden" name="${entityType}Nivel" value="">
-                            <input type="hidden" name="${entityType}Ruta" value="${organizacion}">
-                            <input type="hidden" name="${entityType}TipoId" value="">
-                            <input type="hidden" name="${entityType}AffiliationId" value="">
-                        </td>
-                        <td style="width:30;border-top: 1px solid #888;">
-                            <input type="button" name="${entityType}OrganizacionBorrar" value="Borrar" class="borrar" align="right">
-                        </td>
-                    </tr>`;
-                    entityTable.insertAdjacentHTML("beforeend", nuevaFila);
-                }
-            });
-        }
+        entityTable[entity].forEach((afiliacion) => {
+            const matches = afiliacion.match(/(.+?)\s\{(.+?)\}/);
+            if (!matches) return;
+            const organizacion = matches[1].trim();
+            const organizacionId = matches[2].trim();
+            const campos = {
+                OrganizacionLabel: organizacion,
+                OrganizacionId: organizacionId,
+                ParticipacionOrganizacionId: "",
+                ParticipacionId: "",
+                isOtraOrganizacion: "false",
+                PaisId: "",
+                ProvinciaId: "",
+                RelacionadaId: "",
+                Nivel: "",
+                Ruta: organizacion,
+                TipoId: "",
+                AffiliationId: "",
+            };
+
+            const datos = document.createElement("td");
+            datos.colSpan = 2;
+            datos.setAttribute("style", "width:500;border-top: 1px solid #888;");
+            datos.append(
+                Object.assign(document.createElement("div"), { textContent: organizacion }),
+                ...Object.entries(campos).map(([k, v]) => input("hidden", k, v)),
+            );
+
+            const borrar = input("button", "OrganizacionBorrar", "Borrar");
+            borrar.className = "borrar";
+            borrar.setAttribute("align", "right");
+            const acciones = document.createElement("td");
+            acciones.setAttribute("style", "width:30;border-top: 1px solid #888;");
+            acciones.append(borrar);
+
+            const fila = document.createElement("tr");
+            fila.className = "odd";
+            fila.append(datos, acciones);
+            borrar.onclick = () => fila.remove();
+            entityParticipacionLabel[i].closest("table").querySelector("tbody").append(fila);
+        });
     });
 }
 
@@ -106,15 +112,10 @@ function setDisciplinar(disciplinarTable, query_1, query_2) {
 }
 
 function setKeywords(palabraTable) {
-    let palabraLabel = document.getElementsByName("palabraLabel");
+    const palabraLabel = document.getElementsByName("palabraLabel");
     const palabraNuevo = document.getElementsByName("palabraNuevo")[0];
     for (let i = 0; i < palabraTable.length; i++) {
-        if (i >= palabraLabel.length) {
-            palabraNuevo.click();
-            setTimeout(function () {
-                palabraLabel = document.getElementsByName("palabraLabel");
-            }, 500);
-        }
+        if (i >= palabraLabel.length) { palabraNuevo.click(); }
         palabraLabel[i].value = palabraTable[i].trim();
     }
 }
@@ -149,7 +150,7 @@ function loadFile(callback, formatType) {
             const reader = new FileReader();
             reader.onload = function (event) {
                 try {
-                    conicetDict = JSON.parse(event.target.result);
+                    const conicetDict = JSON.parse(event.target.result);
                     callback(conicetDict, formatType);
                 } catch (error) {
                     console.error("Error loading or parsing JSON:", error);
