@@ -1,4 +1,4 @@
-# <img src="releases/logo.jpg" width="32" align="center"> SIGEVA-JSON
+# <img src="releases/logo.jpg" width="32" align="center"> sigeva-json
 
 ![](https://img.shields.io/chrome-web-store/d/kgbfmcnmibhkakpepfcmoolakpdmpcjp?label=Usuarios)
 ![](https://img.shields.io/chrome-web-store/rating/kgbfmcnmibhkakpepfcmoolakpdmpcjp?label=Rating)
@@ -22,7 +22,7 @@ Video tutorial:
 <details>
 <summary>Manual (Modo Desarrollador)</summary>
 
-1. Descargá el último [release](https://github.com/indirivacua/SIGEVA-JSON/releases) del paquete de la extensión y extraélo.
+1. Descargá el último [tag](https://github.com/indirivacua/sigeva-json/tags), ejecutá `./build.sh` y extraé el zip generado en `releases/sigeva-json-AAAA-MM-DD.zip`.
 
 2. Accedé a `chrome://extensions`. Activá la opción **Modo de desarrollador** (esquina superior derecha).
 
