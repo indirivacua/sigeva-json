@@ -22,11 +22,11 @@ Video tutorial:
 <details>
 <summary>Manual (Modo Desarrollador)</summary>
 
-1. Descargá el último [tag](https://github.com/indirivacua/sigeva-json/tags), ejecutá `./build.sh` y extraé el zip generado en `releases/sigeva-json-AAAA-MM-DD.zip`.
+1. Descargá el último [tag](https://github.com/indirivacua/sigeva-json/tags), ejecutá `./build.sh` y extraé el zip generado en `releases/sigeva-json-X.zip`.
 
 2. Accedé a `chrome://extensions`. Activá la opción **Modo de desarrollador** (esquina superior derecha).
 
-3. Hacé click en **Cargar extensión sin empaquetar** y seleccioná la carpeta donde extrajiste la extensión.
+3. Hacé click en **Cargar extensión sin empaquetar** y seleccioná la carpeta donde quedó extraida la extensión.
 
 </details>
 
